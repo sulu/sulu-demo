@@ -9,7 +9,7 @@ on:
 
 jobs:
     php:
-        name: PHP 8.2
+        name: PHP 8.4
         runs-on: ubuntu-latest
 
         services:
@@ -29,7 +29,7 @@ jobs:
             - name: Install and configure PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.2'
+                  php-version: '8.4'
                   extensions: ctype, iconv, mysql, pdo_sqlite
                   coverage: none
                   tools: composer

@@ -38,7 +38,7 @@ A collection of helpful twig extensions and a tiny js component mangaement libra
 
 ## Requirements
 
-* PHP 8.2
+* PHP 8.4
     - json extension
     - xml extension
     - simplexml extension
@@ -90,9 +90,26 @@ Then you can access the administration interface via [http://127.0.0.1:8000/admi
 
 The web frontend can be found under [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
+## Upgrading an existing Sulu 3.0 installation
+
+Sulu 3.1 requires PHP 8.4. A database created by `sulu:build` has no recorded migrations, so record
+the existing ones while the 3.0 code is still installed:
+
+```bash
+bin/console doctrine:migrations:sync-metadata-storage
+bin/console doctrine:migrations:version --add --all
+```
+
+Then update the code and run the new migrations:
+
+```bash
+composer install
+bin/console doctrine:migrations:migrate
+```
+
 ## Upgrading an existing Sulu 2.6 installation
 
-The demo runs on Sulu 3.0, which stores content in database tables instead of PHPCR. An existing
+The demo runs on Sulu 3.1, which stores content in database tables instead of PHPCR. An existing
 2.6 database is migrated in three steps: rename `ro_routes` to `ro_routes_old`, run
 `bin/console doctrine:migrations:migrate` to create the new content tables, and move the content
 with [SuluPhpcrMigrationBundle](https://github.com/sulu/SuluPHPCRMigrationBundle):
@@ -103,7 +120,7 @@ bin/adminconsole sulu:phpcr-migration:migrate
 bin/adminconsole cmsig:seal:reindex
 ```
 
-`doctrine:schema:update` must not be used on Sulu 3.0, the schema comes from the shipped
+`doctrine:schema:update` must not be used on Sulu 3, the schema comes from the shipped
 migrations. The `phpcr_*` tables and `ro_routes_old` can be dropped once the migrated content
 has been verified.
 

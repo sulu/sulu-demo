@@ -11,7 +11,7 @@
         "admin"
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "cmsig/seal-loupe-adapter": "^0.12",
@@ -28,9 +28,9 @@
         "scheb/2fa-trusted-device": "^7.2",
         "sentry/sentry-symfony": "^5.8",
         "stof/doctrine-extensions-bundle": "^1.8",
-        "sulu/automation-bundle": "^3.0",
+        "sulu/automation-bundle": "^3.1",
         "sulu/redirect-bundle": "^3.0",
-        "sulu/sulu": "~3.0.9",
+        "sulu/sulu": "~3.1.0",
         "sulu/web-twig": "^2.4",
         "symfony/config": "^7.4",
         "symfony/dotenv": "^7.4",
@@ -173,7 +173,7 @@
     },
     "config": {
         "platform": {
-            "php": "8.2.19"
+            "php": "8.4.1"
         },
         "preferred-install": {
             "*": "dist"

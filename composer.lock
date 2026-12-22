@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9df57a77a30b89b3d6c88849cd04fb14",
+    "content-hash": "b053d9776d48d18acbc6745d8e3624fb",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -638,45 +638,44 @@
         },
         {
             "name": "doctrine/data-fixtures",
-            "version": "2.2.2",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/data-fixtures.git",
-                "reference": "ead552fd24418b052ab4af4ebe9fabcb9c83a109"
+                "reference": "dbd26375ff0ad85f9cc80647e470290a9702e86d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/data-fixtures/zipball/ead552fd24418b052ab4af4ebe9fabcb9c83a109",
-                "reference": "ead552fd24418b052ab4af4ebe9fabcb9c83a109",
+                "url": "https://api.github.com/repos/doctrine/data-fixtures/zipball/dbd26375ff0ad85f9cc80647e470290a9702e86d",
+                "reference": "dbd26375ff0ad85f9cc80647e470290a9702e86d",
                 "shasum": ""
             },
             "require": {
-                "doctrine/persistence": "^3.1 || ^4.0",
-                "php": "^8.1",
+                "doctrine/persistence": "^4",
+                "php": "^8.4",
                 "psr/log": "^1.1 || ^2 || ^3"
             },
             "conflict": {
-                "doctrine/dbal": "<3.5 || >=5",
-                "doctrine/orm": "<2.14 || >=4",
-                "doctrine/phpcr-odm": "<1.3.0"
+                "doctrine/dbal": "<4.5 || >=5",
+                "doctrine/mongodb-odm": "<2.17",
+                "doctrine/orm": "<3.7 || >=4",
+                "doctrine/phpcr-odm": "<3"
             },
             "require-dev": {
                 "doctrine/coding-standard": "^14",
-                "doctrine/dbal": "^3.5 || ^4",
-                "doctrine/mongodb-odm": "^1.3.0 || ^2.0.0",
-                "doctrine/orm": "^2.14 || ^3",
-                "doctrine/phpcr-odm": "^1.8 || ^2.0 || ^3.0",
+                "doctrine/dbal": "^4.5",
+                "doctrine/mongodb-odm": "^2.17",
+                "doctrine/orm": "^3.7",
+                "doctrine/phpcr-odm": "^3.0",
                 "ext-sqlite3": "*",
                 "fig/log-test": "^1",
-                "jackalope/jackalope": "^1.4 || ^2",
-                "jackalope/jackalope-doctrine-dbal": "^1.13 || ^2",
+                "jackalope/jackalope": "^2",
+                "jackalope/jackalope-doctrine-dbal": "^2",
                 "phpstan/phpstan": "2.3.5",
-                "phpunit/phpunit": "10.5.66 || 13.4.6",
-                "symfony/cache": "^6.4 || ^7 || ^8",
-                "symfony/var-exporter": "^6.4 || ^7 || ^8"
+                "phpunit/phpunit": "13.4.6",
+                "symfony/cache": "^8.1"
             },
             "suggest": {
-                "alcaeus/mongo-php-adapter": "For using MongoDB ODM 1.3 with PHP 7 (deprecated)",
                 "doctrine/mongodb-odm": "For loading MongoDB ODM fixtures",
                 "doctrine/orm": "For loading ORM fixtures",
                 "doctrine/phpcr-odm": "For loading PHPCR ODM fixtures"
@@ -704,7 +703,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/data-fixtures/issues",
-                "source": "https://github.com/doctrine/data-fixtures/tree/2.2.2"
+                "source": "https://github.com/doctrine/data-fixtures/tree/2.3.0"
             },
             "funding": [
                 {
@@ -720,7 +719,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-15T20:16:38+00:00"
+            "time": "2026-11-15T20:53:29+00:00"
         },
         {
             "name": "doctrine/dbal",
@@ -1363,35 +1362,34 @@
         },
         {
             "name": "doctrine/instantiator",
-            "version": "2.0.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/instantiator.git",
-                "reference": "c6222283fa3f4ac679f8b9ced9a4e23f163e80d0"
+                "reference": "bf3870fbe25c1b5f4febaf281be76d1e2d86df30"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/instantiator/zipball/c6222283fa3f4ac679f8b9ced9a4e23f163e80d0",
-                "reference": "c6222283fa3f4ac679f8b9ced9a4e23f163e80d0",
+                "url": "https://api.github.com/repos/doctrine/instantiator/zipball/bf3870fbe25c1b5f4febaf281be76d1e2d86df30",
+                "reference": "bf3870fbe25c1b5f4febaf281be76d1e2d86df30",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.1"
+                "php": "^8.4"
             },
             "require-dev": {
-                "doctrine/coding-standard": "^11",
+                "doctrine/coding-standard": "^14",
                 "ext-pdo": "*",
                 "ext-phar": "*",
-                "phpbench/phpbench": "^1.2",
-                "phpstan/phpstan": "^1.9.4",
-                "phpstan/phpstan-phpunit": "^1.3",
-                "phpunit/phpunit": "^9.5.27",
-                "vimeo/psalm": "^5.4"
+                "phpbench/phpbench": "^1.7",
+                "phpstan/phpstan": "^2.3",
+                "phpstan/phpstan-phpunit": "^2.1",
+                "phpunit/phpunit": "^13.4.6"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Doctrine\\Instantiator\\": "src/Doctrine/Instantiator/"
+                    "Doctrine\\Instantiator\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -1413,7 +1411,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/instantiator/issues",
-                "source": "https://github.com/doctrine/instantiator/tree/2.0.0"
+                "source": "https://github.com/doctrine/instantiator/tree/2.2.0"
             },
             "funding": [
                 {
@@ -1429,7 +1427,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2022-12-30T00:23:10+00:00"
+            "time": "2026-11-15T20:06:55+00:00"
         },
         {
             "name": "doctrine/lexer",
@@ -4302,16 +4300,16 @@
         },
         {
             "name": "matomo/device-detector",
-            "version": "6.5.2",
+            "version": "6.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/matomo-org/device-detector.git",
-                "reference": "e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a"
+                "reference": "7c5be3324df38e135d6be7aa3b3eea3fb4fb52be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a",
-                "reference": "e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a",
+                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/7c5be3324df38e135d6be7aa3b3eea3fb4fb52be",
+                "reference": "7c5be3324df38e135d6be7aa3b3eea3fb4fb52be",
                 "shasum": ""
             },
             "require": {
@@ -4328,10 +4326,11 @@
                 "phpunit/phpunit": "^8.5.2 || ^9 || ^10 || ^11 || ^12 || ^13",
                 "psr/cache": "^1.0.1 || ^2.0 || ^3.0",
                 "psr/simple-cache": "^1.0.1 || ^2.0 || ^3.0",
-                "slevomat/coding-standard": "<8.16.0",
+                "slevomat/coding-standard": "^8.15.0",
                 "symfony/yaml": "^5.4 || ^6.4 || ^7.4 || ^8.0"
             },
             "suggest": {
+                "ext-memcached": "Required to use the memcache cache driver.",
                 "ext-yaml": "Necessary for using the Pecl YAML parser"
             },
             "type": "library",
@@ -4367,7 +4366,7 @@
                 "source": "https://github.com/matomo-org/matomo",
                 "wiki": "https://developer.matomo.org/"
             },
-            "time": "2026-09-29T12:42:03+00:00"
+            "time": "2026-12-18T14:30:58+00:00"
         },
         {
             "name": "mjaschen/phpgeo",
@@ -6475,26 +6474,26 @@
         },
         {
             "name": "sulu/automation-bundle",
-            "version": "3.0.3",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sulu/SuluAutomationBundle.git",
-                "reference": "a110daa0da6537bf83a2aa527e8feb99b5eb98b7"
+                "reference": "5cb6031bc9aac82e4c270193c8b6378067119f04"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sulu/SuluAutomationBundle/zipball/a110daa0da6537bf83a2aa527e8feb99b5eb98b7",
-                "reference": "a110daa0da6537bf83a2aa527e8feb99b5eb98b7",
+                "url": "https://api.github.com/repos/sulu/SuluAutomationBundle/zipball/5cb6031bc9aac82e4c270193c8b6378067119f04",
+                "reference": "5cb6031bc9aac82e4c270193c8b6378067119f04",
                 "shasum": ""
             },
             "require": {
                 "doctrine/orm": "^2.17.3 || ^3.3",
                 "friendsofsymfony/rest-bundle": "^2.5 || ^3.0",
                 "jms/serializer-bundle": "^3.0 || ^4.0 || ^5.0",
-                "php": "^8.2",
+                "php": "^8.4",
                 "php-task/php-task": "^3.1",
                 "php-task/task-bundle": "^4.1",
-                "sulu/sulu": "^3.0",
+                "sulu/sulu": "^3.1.0 || ^3.1.0@dev",
                 "symfony/config": "^6.4 || ^7.1 || ^8.0",
                 "symfony/dependency-injection": "^6.4 || ^7.1 || ^8.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -6502,22 +6501,26 @@
                 "symfony/http-kernel": "^6.4 || ^7.1 || ^8.0",
                 "symfony/uid": "^6.4 || ^7.1 || ^8.0"
             },
+            "conflict": {
+                "sulu/sulu": "3.1.0-alpha1"
+            },
             "require-dev": {
-                "jangregor/phpstan-prophecy": "^1.0",
+                "cmsig/seal-memory-adapter": "^0.12.2",
+                "jangregor/phpstan-prophecy": "^2.0",
                 "php-cs-fixer/shim": "^3.6",
                 "phpspec/prophecy": "^1.18",
                 "phpspec/prophecy-phpunit": "^2.1",
-                "phpstan/phpstan": "^1.0",
-                "phpstan/phpstan-doctrine": "^1.0",
-                "phpstan/phpstan-phpunit": "^1.0",
-                "phpstan/phpstan-symfony": "^1.0",
+                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan-doctrine": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^10.5 || ^11.0",
                 "symfony/browser-kit": "^6.4 || ^7.1 || ^8.0",
                 "symfony/dotenv": "^6.4 || ^7.1 || ^8.0",
                 "symfony/monolog-bundle": "^3.7 || ^4.0",
                 "symfony/security-bundle": "^6.4 || ^7.1 || ^8.0",
                 "symfony/stopwatch": "^6.4 || ^7.1 || ^8.0",
-                "thecodingmachine/phpstan-strict-rules": "^1.0"
+                "thecodingmachine/phpstan-strict-rules": "^2.0"
             },
             "type": "sulu-bundle",
             "autoload": {
@@ -6545,9 +6548,9 @@
             ],
             "support": {
                 "issues": "https://github.com/sulu/SuluAutomationBundle/issues",
-                "source": "https://github.com/sulu/SuluAutomationBundle/tree/3.0.3"
+                "source": "https://github.com/sulu/SuluAutomationBundle/tree/3.1.0"
             },
-            "time": "2026-12-16T10:26:05+00:00"
+            "time": "2026-12-17T16:55:13+00:00"
         },
         {
             "name": "sulu/messenger",
@@ -6693,16 +6696,16 @@
         },
         {
             "name": "sulu/sulu",
-            "version": "3.0.13",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sulu/sulu.git",
-                "reference": "3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd"
+                "reference": "0baf106795aeacb4c8ce9c1f0dd80157a5eca2fa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sulu/sulu/zipball/3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd",
-                "reference": "3b9ae2cdae5cfea8d2f0b6425555dc060b98e2bd",
+                "url": "https://api.github.com/repos/sulu/sulu/zipball/0baf106795aeacb4c8ce9c1f0dd80157a5eca2fa",
+                "reference": "0baf106795aeacb4c8ce9c1f0dd80157a5eca2fa",
                 "shasum": ""
             },
             "require": {
@@ -6743,7 +6746,7 @@
                 "matomo/device-detector": "^3.9 || ^4.0.1 || ^5.0 || ^6.0",
                 "nyholm/psr7": "^1.3",
                 "oro/doctrine-extensions": "^1.0.8 || ^2.0 || ^3.0",
-                "php": "^8.2 || ^8.3 || ^8.4 || ^8.5",
+                "php": "^8.4 || ^8.5 || ^8.6",
                 "psr/cache": "^1.0 || ^2.0 || ^3.0",
                 "psr/container": "^1.0 || ^2.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
@@ -6812,6 +6815,8 @@
                 "scheb/2fa-totp": "< 6.10 || >= 9.0",
                 "scheb/2fa-trusted-device": "< 6.10 || >= 9.0",
                 "spomky-labs/otphp": "< 11.1",
+                "symfony/notifier": "< 6.4 || >= 9.0",
+                "symfony/semaphore": "< 6.4 || >= 9.0",
                 "thecodingmachine/safe": "< 2.0.0"
             },
             "replace": {
@@ -6823,6 +6828,7 @@
                 "sulu/document-manager": "self.version",
                 "sulu/location-bundle": "self.version",
                 "sulu/media-bundle": "self.version",
+                "sulu/notifier-bundle": "self.version",
                 "sulu/page-bundle": "self.version",
                 "sulu/search-bundle": "self.version",
                 "sulu/security-bundle": "self.version",
@@ -6830,7 +6836,8 @@
                 "sulu/tag-bundle": "self.version",
                 "sulu/test-bundle": "self.version",
                 "sulu/translate-bundle": "self.version",
-                "sulu/website-bundle": "self.version"
+                "sulu/website-bundle": "self.version",
+                "sulu/webspace-bundle": "self.version"
             },
             "require-dev": {
                 "cmsig/seal-loupe-adapter": "^0.12.2",
@@ -6868,8 +6875,11 @@
                 "symfony/emoji": "^7.1 || ^8.0",
                 "symfony/lock": "^6.4 || ^7.1 || ^8.0",
                 "symfony/monolog-bundle": "^3.7 || ^4.0",
+                "symfony/notifier": "^6.4 || ^7.1 || ^8.0",
                 "symfony/phpunit-bridge": "^6.4 || ^7.1 || ^8.0",
                 "symfony/runtime": "^6.4 || ^7.1 || ^8.0",
+                "symfony/semaphore": "^6.4 || ^7.1 || ^8.0",
+                "symfony/slack-notifier": "^6.4 || ^7.1 || ^8.0",
                 "symfony/stopwatch": "^6.4 || ^7.1 || ^8.0",
                 "symfony/var-dumper": "^6.4 || ^7.1 || ^8.0",
                 "symfony/web-profiler-bundle": "^6.4 || ^7.1 || ^8.0"
@@ -6885,7 +6895,10 @@
                 "scheb/2fa-google-authenticator": "Needed for two factor authentication via authenticator apps (Google Authenticator).",
                 "scheb/2fa-totp": "Needed for two factor authentication via authenticator apps (TOTP).",
                 "scheb/2fa-trusted-device": "Needed to allow trusted devices to skip the two factor authentication.",
-                "symfony/monolog-bundle": "^3.1"
+                "symfony/monolog-bundle": "^3.1",
+                "symfony/notifier": "^6.4 || ^7.1 || ^8.0 - Needed by the SuluNotifierBundle to send notifications",
+                "symfony/semaphore": "Needed to limit the number of images generated in parallel (sulu_media.format_manager.parallel_image_generation.limit).",
+                "symfony/slack-notifier": "^6.4 || ^7.1 || ^8.0 - Needed by the SuluNotifierBundle to render notifications as Slack blocks"
             },
             "type": "library",
             "autoload": {
@@ -6897,6 +6910,8 @@
                     "Sulu\\Article\\": "packages/article/src",
                     "Sulu\\Content\\": "packages/content/src",
                     "Sulu\\Snippet\\": "packages/snippet/src",
+                    "Sulu\\Notifier\\": "packages/notifier/src",
+                    "Sulu\\Webspace\\": "packages/webspace/src",
                     "Sulu\\CustomUrl\\": "packages/custom-url/src"
                 },
                 "exclude-from-classmap": [
@@ -6930,7 +6945,7 @@
                 "issues": "https://github.com/sulu/skeleton/issues",
                 "source": "https://github.com/sulu/skeleton"
             },
-            "time": "2026-12-17T11:56:10+00:00"
+            "time": "2026-12-17T12:07:24+00:00"
         },
         {
             "name": "sulu/web-twig",
@@ -13217,16 +13232,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -13281,7 +13296,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -13293,7 +13308,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00"
+            "time": "2026-12-21T07:59:46+00:00"
         },
         {
             "name": "wamania/php-stemmer",
@@ -14223,11 +14238,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
-                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/bbf7021779e4d878e07921175373886dc8464944",
+                "reference": "bbf7021779e4d878e07921175373886dc8464944",
                 "shasum": ""
             },
             "require": {
@@ -14283,7 +14298,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T09:27:29+00:00"
+            "time": "2026-12-21T22:18:31+00:00"
         },
         {
             "name": "phpstan/phpstan-doctrine",
@@ -14992,16 +15007,16 @@
         },
         {
             "name": "rector/rector",
-            "version": "2.9.6",
+            "version": "2.9.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "5e5402839363b6deee8d0ced59f6d6f84ac524f5"
+                "reference": "f6376070f17ac83465b97651d9645b9860dbac0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/5e5402839363b6deee8d0ced59f6d6f84ac524f5",
-                "reference": "5e5402839363b6deee8d0ced59f6d6f84ac524f5",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/f6376070f17ac83465b97651d9645b9860dbac0c",
+                "reference": "f6376070f17ac83465b97651d9645b9860dbac0c",
                 "shasum": ""
             },
             "require": {
@@ -15039,7 +15054,7 @@
             ],
             "support": {
                 "issues": "https://github.com/rectorphp/rector/issues",
-                "source": "https://github.com/rectorphp/rector/tree/2.9.6"
+                "source": "https://github.com/rectorphp/rector/tree/2.9.7"
             },
             "funding": [
                 {
@@ -15047,7 +15062,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T12:04:34+00:00"
+            "time": "2026-12-18T15:21:15+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -16712,13 +16727,13 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.2",
+        "php": "^8.4",
         "ext-ctype": "*",
         "ext-iconv": "*"
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.2.19"
+        "php": "8.4.1"
     },
     "plugin-api-version": "2.9.0"
 }
