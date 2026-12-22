@@ -23,18 +23,15 @@ use Sulu\Page\Application\Message\CreatePageMessage;
 use Sulu\Page\Application\Message\ModifyPageMessage;
 use Sulu\Page\Domain\Model\PageInterface;
 use Sulu\Page\Domain\Repository\PageRepositoryInterface;
-use Sulu\Snippet\Application\Message\ApplyWorkflowTransitionSnippetMessage;
-use Sulu\Snippet\Application\Message\CreateSnippetMessage;
-use Sulu\Snippet\Application\Message\ModifySnippetAreaMessage;
-use Sulu\Snippet\Application\Message\ModifySnippetMessage;
-use Sulu\Snippet\Domain\Model\SnippetInterface;
+use Sulu\Webspace\Application\Message\ApplyWorkflowTransitionWebspaceSettingsMessage;
+use Sulu\Webspace\Application\Message\CreateOrModifyWebspaceSettingsMessage;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\HandledStamp;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Creates the demo pages, articles and snippets on the Sulu 3.0 content storage.
+ * Creates the demo pages, articles and webspace settings on the Sulu content storage.
  *
  * The content is the same data the PHPCR document fixtures used, so the diff against 2.6 shows
  * what the upgrade forced and nothing else. Only the way it is written changed: instead of a
@@ -63,7 +60,7 @@ class ContentFixture extends Fixture implements OrderedFixtureInterface
         $articles = $this->loadArticles();
 
         $this->loadHomepage($pages, $articles);
-        $this->loadSettingsSnippet();
+        $this->loadWebspaceSettings();
     }
 
     /**
@@ -253,45 +250,21 @@ class ContentFixture extends Fixture implements OrderedFixtureInterface
         ));
     }
 
-    private function loadSettingsSnippet(): void
+    private function loadWebspaceSettings(): void
     {
         $accountId = $this->firstAccountId();
 
-        /** @var SnippetInterface $snippet */
-        $snippet = $this->dispatch(new CreateSnippetMessage([
-            'locale' => AppFixture::LOCALE_EN,
-            'template' => 'settings',
-            'title' => 'Demo Settings',
-            'account' => $accountId,
-        ]));
-        $this->publishSnippet($snippet, AppFixture::LOCALE_EN);
-
-        $this->dispatch(new ModifySnippetMessage(['uuid' => $snippet->getUuid()], [
-            'locale' => AppFixture::LOCALE_DE,
-            'template' => 'settings',
-            'title' => 'Einstellungen Demo',
-            'account' => $accountId,
-        ]));
-        $this->publishSnippet($snippet, AppFixture::LOCALE_DE);
-
-        // the footer resolves the settings through the webspace_settings area
         foreach ([AppFixture::LOCALE_EN, AppFixture::LOCALE_DE] as $locale) {
-            $this->dispatch(new ModifySnippetAreaMessage([
-                'webspaceKey' => self::WEBSPACE_KEY,
-                'areaKey' => 'webspace_settings',
-                'snippetIdentifier' => ['uuid' => $snippet->getUuid()],
-                'locale' => $locale,
-            ]));
+            $this->dispatch(new CreateOrModifyWebspaceSettingsMessage(
+                ['webspaceKey' => self::WEBSPACE_KEY],
+                ['locale' => $locale, 'account' => $accountId],
+            ));
+            $this->dispatch(new ApplyWorkflowTransitionWebspaceSettingsMessage(
+                ['webspaceKey' => self::WEBSPACE_KEY],
+                $locale,
+                WorkflowInterface::WORKFLOW_TRANSITION_PUBLISH,
+            ));
         }
-    }
-
-    private function publishSnippet(SnippetInterface $snippet, string $locale): void
-    {
-        $this->dispatch(new ApplyWorkflowTransitionSnippetMessage(
-            ['uuid' => $snippet->getUuid()],
-            $locale,
-            WorkflowInterface::WORKFLOW_TRANSITION_PUBLISH,
-        ));
     }
 
     private function dispatch(object $message): mixed

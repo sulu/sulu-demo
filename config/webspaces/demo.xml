@@ -24,6 +24,8 @@
         <template type="error">error/error</template>
     </templates>
 
+    <settings-form>webspace_settings_demo</settings-form>
+
     <navigation>
         <contexts>
             <context key="main">

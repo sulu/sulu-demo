@@ -90,23 +90,6 @@ Then you can access the administration interface via [http://127.0.0.1:8000/admi
 
 The web frontend can be found under [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-## Upgrading an existing Sulu 3.0 installation
-
-Sulu 3.1 requires PHP 8.4. A database created by `sulu:build` has no recorded migrations, so record
-the existing ones while the 3.0 code is still installed:
-
-```bash
-bin/console doctrine:migrations:sync-metadata-storage
-bin/console doctrine:migrations:version --add --all
-```
-
-Then update the code and run the new migrations:
-
-```bash
-composer install
-bin/console doctrine:migrations:migrate
-```
-
 ## Upgrading an existing Sulu 2.6 installation
 
 The demo runs on Sulu 3.1, which stores content in database tables instead of PHPCR. An existing
