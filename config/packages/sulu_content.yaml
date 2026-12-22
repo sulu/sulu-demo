@@ -1,0 +1,8 @@
+sulu_content:
+    content_resolver:
+        template_metadata: true
+    # See: https://docs.sulu.io/3.x/bundles/content/request-workflow.html
+    request_workflows:
+        default:
+            resources: ['pages', 'articles']
+            required_user_approvals: 1

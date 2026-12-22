@@ -10,5 +10,8 @@
     "app.album_selection_label": "{count} {count, plural, =1 {album} other {albums}} selected",
     "app.select_albums": "Select albums",
     "app.no_album_selected": "No album selected",
-    "app.select_album": "Select album"
+    "app.select_album": "Select album",
+    "app.media_classification.photo": "Photo",
+    "app.media_classification.artwork": "Artwork",
+    "app.media_classification.press_kit": "Press kit"
 }

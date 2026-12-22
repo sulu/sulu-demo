@@ -29,7 +29,7 @@
             </div>
         {% endif %}
 
-        <div class="imagemap__hotspot-content" style="left: {{ left + (width|default(0) / 2) }}%; top: {{ top + height|default(0) }}%;">
+        <div class="imagemap__hotspot-content" style="left: {{ left + (width|default(0) / 2) }}%; top: {{ top + height|default(0) }}%;" {{ sulu_preview_deep_link(hotspot._id|default) }}>
             {% include 'includes/hotspots/' ~ hotspot.type ~ '.html.twig' with {
                 content: hotspot,
             } only %}

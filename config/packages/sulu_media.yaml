@@ -1,4 +1,10 @@
 sulu_media:
+    validity: true
+    classifications:
+        photo: 'app.media_classification.photo'
+        artwork: 'app.media_classification.artwork'
+        press_kit: 'app.media_classification.press_kit'
+
     format_cache:
         save_image: '%env(bool:MEDIA_SAVE_IMAGE_LOCAL)%'
 

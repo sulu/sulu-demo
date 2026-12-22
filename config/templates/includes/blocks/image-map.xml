@@ -51,6 +51,10 @@
                                             <title lang="en">Text</title>
                                             <title lang="de">Text</title>
                                         </meta>
+
+                                        <params>
+                                            <param name="config" value="mini"/>
+                                        </params>
                                     </property>
                                 </properties>
                             </type>

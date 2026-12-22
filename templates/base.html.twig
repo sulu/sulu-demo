@@ -56,5 +56,10 @@
             window.webServices = {{ get_services() }};
         </script>
     {% endblock %}
+
+    {# "Open in admin" button, only loaded for users logged in to the admin #}
+    <script>
+        if (/(^|;\s*)sulu_admin_logged_in=/.test(document.cookie)) import('/admin/website-edit-button');
+    </script>
 </body>
 </html>
